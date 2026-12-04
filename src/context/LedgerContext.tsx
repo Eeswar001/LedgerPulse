@@ -88,6 +88,10 @@ interface LedgerContextValue {
   personalNetBalance: number;
   personalIncome: number;
   personalExpense: number;
+  familyNetBalance: number;
+  familyIncome: number;
+  familyExpense: number;
+  msmeNetBalance: number;
   msmeDailySales: number;
   msmeStockRestock: number;
   msmeReceivables: number;
@@ -758,6 +762,29 @@ export const LedgerProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const personalNetBalance = personalIncome - personalExpense;
 
+  const familyIncome = useMemo(() => {
+    return transactions
+      .filter((t) => t.tier === 'family' && t.type === 'income')
+      .reduce((sum, t) => sum + t.amount, 0);
+  }, [transactions]);
+
+  const familyExpense = useMemo(() => {
+    return transactions
+      .filter((t) => t.tier === 'family' && t.type === 'expense')
+      .reduce((sum, t) => sum + t.amount, 0);
+  }, [transactions]);
+
+  const familyNetBalance = familyIncome - familyExpense;
+
+  const msmeNetBalance = useMemo(() => {
+    return transactions
+      .filter((t) => t.tier === 'msme')
+      .reduce(
+        (sum, t) => (t.type === 'income' ? sum + t.amount : sum - t.amount),
+        0
+      );
+  }, [transactions]);
+
   const msmeDailySales = useMemo(() => {
     return transactions
       .filter((t) => t.tier === 'msme' && t.type === 'income')
@@ -929,6 +956,10 @@ export const LedgerProvider: React.FC<{ children: React.ReactNode }> = ({
     personalNetBalance,
     personalIncome,
     personalExpense,
+    familyNetBalance,
+    familyIncome,
+    familyExpense,
+    msmeNetBalance,
     msmeDailySales,
     msmeStockRestock,
     msmeReceivables,

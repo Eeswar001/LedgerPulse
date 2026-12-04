@@ -1,8 +1,8 @@
 import React from 'react';
 import {
   Alert,
+  Platform,
   ScrollView,
-  Share,
   StyleSheet,
   Switch,
   Text,
@@ -10,6 +10,9 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import * as Print from 'expo-print';
+import * as Sharing from 'expo-sharing';
+import { File, Paths } from 'expo-file-system';
 import { CompositeNavigationProp, useNavigation } from '@react-navigation/native';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -47,45 +50,120 @@ export const ReportsSettingsScreen: React.FC = () => {
   };
 
   const handleExport = async (format: 'PDF' | 'CSV') => {
-    if (format === 'CSV') {
-      const header = 'id,tier,type,merchant,category,amount,payment_method,timestamp,status';
-      const rows = transactions.map((t) =>
-        [
-          t.id,
-          t.tier,
-          t.type,
-          `"${t.merchant.replace(/"/g, '""')}"`,
-          `"${t.category.replace(/"/g, '""')}"`,
-          t.amount,
-          `"${t.paymentMethod}"`,
-          `"${t.timestamp}"`,
-          t.status,
-        ].join(',')
-      );
-      const csv = [header, ...rows].join('\n');
-      await Share.share({
-        title: 'LedgerPulse_Statement.csv',
-        message: csv,
-      });
-      return;
-    }
+    try {
+      if (format === 'CSV') {
+        const header = 'id,tier,type,merchant,category,amount,payment_method,timestamp,status';
+        const rows = transactions.map((t) =>
+          [
+            t.id,
+            t.tier,
+            t.type,
+            `"${t.merchant.replace(/"/g, '""')}"`,
+            `"${t.category.replace(/"/g, '""')}"`,
+            t.amount,
+            `"${t.paymentMethod}"`,
+            `"${t.timestamp}"`,
+            t.status,
+          ].join(',')
+        );
+        const csv = [header, ...rows].join('\n');
 
-    const totalIn = transactions
-      .filter((t) => t.type === 'income')
-      .reduce((s, t) => s + t.amount, 0);
-    const totalOut = transactions
-      .filter((t) => t.type === 'expense')
-      .reduce((s, t) => s + t.amount, 0);
-    const summaryText =
-      `LedgerPulse Verified Statement\n` +
-      `Entries: ${transactions.length}\n` +
-      `Total Income: ${formatINR(totalIn)}\n` +
-      `Total Expense: ${formatINR(totalOut)}\n` +
-      `Net: ${formatINR(totalIn - totalOut, true)}`;
-    await Share.share({
-      title: 'LedgerPulse_Summary.txt',
-      message: summaryText,
-    });
+        if (Platform.OS === 'web' && typeof document !== 'undefined') {
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'LedgerPulse_Statement.csv';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+          return;
+        }
+
+        const csvFile = new File(Paths.cache, 'LedgerPulse_Statement.csv');
+        csvFile.create({ overwrite: true });
+        csvFile.write(csv);
+        if (await Sharing.isAvailableAsync()) {
+          await Sharing.shareAsync(csvFile.uri, {
+            mimeType: 'text/csv',
+            dialogTitle: 'Download LedgerPulse CSV',
+          });
+        } else {
+          Alert.alert('CSV Saved', `Saved to ${csvFile.uri}`);
+        }
+        return;
+      }
+
+      const totalIn = transactions
+        .filter((t) => t.type === 'income')
+        .reduce((s, t) => s + t.amount, 0);
+      const totalOut = transactions
+        .filter((t) => t.type === 'expense')
+        .reduce((s, t) => s + t.amount, 0);
+      const txRowsHtml = transactions
+        .map(
+          (t) =>
+            `<tr>
+              <td>${t.tier.toUpperCase()}</td>
+              <td>${t.type === 'income' ? 'Credit' : 'Debit'}</td>
+              <td>${t.merchant.replace(/</g, '&lt;')}</td>
+              <td>${t.category.replace(/</g, '&lt;')}</td>
+              <td>${t.paymentMethod}</td>
+              <td style="text-align:right;font-weight:700;color:${
+                t.type === 'income' ? '#059669' : '#0F172A'
+              }">${t.type === 'income' ? '+' : '-'}₹${Math.round(t.amount).toLocaleString('en-IN')}</td>
+            </tr>`
+        )
+        .join('');
+
+      const html = `<!DOCTYPE html>
+      <html>
+        <head>
+          <meta charset="utf-8" />
+          <style>
+            body { font-family: -apple-system, Helvetica, Arial, sans-serif; padding: 24px; color: #0F172A; }
+            h1 { color: #0B132B; margin-bottom: 4px; }
+            .sub { color: #64748B; font-size: 13px; margin-bottom: 18px; }
+            .summary { display: flex; gap: 16px; margin-bottom: 20px; }
+            .box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 12px 16px; }
+            table { width: 100%; border-collapse: collapse; font-size: 12px; }
+            th { background: #0B132B; color: #fff; text-align: left; padding: 8px; }
+            td { border-bottom: 1px solid #E2E8F0; padding: 8px; }
+          </style>
+        </head>
+        <body>
+          <h1>LedgerPulse Verified Statement</h1>
+          <div class="sub">${userProfile ? `${userProfile.fullName} (${userProfile.email})` : 'LedgerPulse User'} • ${transactions.length} Entries</div>
+          <div class="summary">
+            <div class="box"><strong>Total Credit:</strong> +₹${Math.round(totalIn).toLocaleString('en-IN')}</div>
+            <div class="box"><strong>Total Debit:</strong> -₹${Math.round(totalOut).toLocaleString('en-IN')}</div>
+            <div class="box"><strong>Net Balance:</strong> ₹${Math.round(totalIn - totalOut).toLocaleString('en-IN')}</div>
+          </div>
+          <table>
+            <thead><tr><th>Tier</th><th>Type</th><th>Merchant</th><th>Category</th><th>Method</th><th style="text-align:right">Amount</th></tr></thead>
+            <tbody>${txRowsHtml || '<tr><td colspan="6">No transactions recorded yet.</td></tr>'}</tbody>
+          </table>
+        </body>
+      </html>`;
+
+      if (Platform.OS === 'web') {
+        await Print.printAsync({ html });
+        return;
+      }
+
+      const { uri } = await Print.printToFileAsync({ html });
+      if (await Sharing.isAvailableAsync()) {
+        await Sharing.shareAsync(uri, {
+          mimeType: 'application/pdf',
+          dialogTitle: 'Download LedgerPulse PDF Statement',
+        });
+      } else {
+        Alert.alert('PDF Ready', `Saved to ${uri}`);
+      }
+    } catch (err: any) {
+      Alert.alert('Export Failed', err?.message ?? 'Could not export file.');
+    }
   };
 
   return (

@@ -29,6 +29,9 @@ export const FamilyGateScreen: React.FC<Props> = ({ navigation }) => {
     resolveTeenRequest,
     createTeenRequest,
     transactions,
+    familyNetBalance,
+    familyIncome,
+    familyExpense,
   } = useLedger();
 
   const [showNewForm, setShowNewForm] = useState(false);
@@ -43,6 +46,14 @@ export const FamilyGateScreen: React.FC<Props> = ({ navigation }) => {
     } else if (tier === 'msme') {
       navigation.replace('MsmeCashFlow');
     }
+  };
+
+  const handleLogFamily = () => {
+    setActiveTier('family');
+    navigation.navigate('MainTabs', {
+      screen: 'Log',
+      params: { presetTier: 'family' },
+    } as any);
   };
 
   const familyTxs = transactions.filter((t) => t.tier === 'family');
@@ -82,6 +93,30 @@ export const FamilyGateScreen: React.FC<Props> = ({ navigation }) => {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
+        {/* Family Checking Account Card */}
+        <View style={styles.accountCard}>
+          <View style={styles.accountTop}>
+            <Text style={styles.accountLabel}>Family Checking Account</Text>
+            <TouchableOpacity
+              style={styles.logBtn}
+              onPress={handleLogFamily}
+              activeOpacity={0.85}
+            >
+              <Ionicons name="add-circle" size={14} color={COLORS.navy} />
+              <Text style={styles.logBtnText}>+ Log Family</Text>
+            </TouchableOpacity>
+          </View>
+          <Text style={styles.accountBalance}>{formatINR(familyNetBalance)}</Text>
+          <View style={styles.creditDebitRow}>
+            <Text style={styles.creditText}>
+              Credit: {formatINR(familyIncome, true)}
+            </Text>
+            <Text style={styles.debitText}>
+              Debit: {formatINR(-familyExpense, true)}
+            </Text>
+          </View>
+        </View>
+
         {/* Teen Profile & Cap Card */}
         <View style={styles.teenCard}>
           <View style={styles.teenHeader}>
@@ -231,23 +266,44 @@ export const FamilyGateScreen: React.FC<Props> = ({ navigation }) => {
 
         {/* Family Shared Ledger */}
         <Text style={[styles.sectionTitle, { marginTop: 8 }]}>
-          Family Shared Ledger
+          Family Account Transactions ({familyTxs.length})
         </Text>
         <View style={styles.txList}>
-          {familyTxs.map((tx) => (
-            <View key={tx.id} style={styles.txCard}>
-              <View style={styles.txIcon}>
-                <Ionicons name="people-outline" size={17} color={COLORS.violet} />
-              </View>
-              <View style={styles.txBody}>
-                <Text style={styles.txMerchant}>{tx.merchant}</Text>
-                <Text style={styles.txSub}>
-                  {tx.category} • {tx.timestamp}
+          {familyTxs.length === 0 ? (
+            <View style={styles.emptyCard}>
+              <Text style={styles.emptyText}>
+                No family transactions yet. Tap "+ Log Family" above to add one.
+              </Text>
+            </View>
+          ) : null}
+          {familyTxs.map((tx) => {
+            const isIncome = tx.type === 'income';
+            return (
+              <View key={tx.id} style={styles.txCard}>
+                <View style={styles.txIcon}>
+                  <Ionicons
+                    name={isIncome ? 'arrow-down' : 'people-outline'}
+                    size={17}
+                    color={isIncome ? COLORS.emerald : COLORS.violet}
+                  />
+                </View>
+                <View style={styles.txBody}>
+                  <Text style={styles.txMerchant}>{tx.merchant}</Text>
+                  <Text style={styles.txSub}>
+                    {tx.category} • {tx.paymentMethod} • {tx.timestamp}
+                  </Text>
+                </View>
+                <Text
+                  style={[
+                    styles.txAmount,
+                    { color: isIncome ? COLORS.emerald : COLORS.textPrimary },
+                  ]}
+                >
+                  {formatINR(isIncome ? tx.amount : -tx.amount, true)}
                 </Text>
               </View>
-              <Text style={styles.txAmount}>{formatINR(-tx.amount, true)}</Text>
-            </View>
-          ))}
+            );
+          })}
         </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -495,5 +551,56 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: COLORS.textMuted,
     fontWeight: '600',
+  },
+  accountCard: {
+    backgroundColor: '#2E1065',
+    borderRadius: 18,
+    padding: 16,
+    ...SHADOWS.elevated,
+  },
+  accountTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  accountLabel: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#DDD6FE',
+  },
+  logBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: '#34D399',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 999,
+  },
+  logBtnText: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: COLORS.navy,
+  },
+  accountBalance: {
+    marginTop: 8,
+    fontSize: 30,
+    fontWeight: '800',
+    color: COLORS.textInverse,
+  },
+  creditDebitRow: {
+    marginTop: 6,
+    flexDirection: 'row',
+    gap: 14,
+  },
+  creditText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#6EE7B7',
+  },
+  debitText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#FCA5A5',
   },
 });

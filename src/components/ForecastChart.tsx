@@ -1,5 +1,5 @@
-import React from 'react';
-import { Dimensions, StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { Dimensions, LayoutChangeEvent, StyleSheet, Text, View } from 'react-native';
 import Svg, {
   Circle,
   Defs,
@@ -25,18 +25,37 @@ export const ForecastChart: React.FC<ForecastChartProps> = ({
   showMitigated = false,
 }) => {
   const screenWidth = Dimensions.get('window').width;
-  const chartWidth = Math.max(screenWidth - 64, 280);
-  const chartHeight = 200;
-  const padLeft = 36;
+  const [chartWidth, setChartWidth] = useState<number>(
+    Math.min(Math.max(screenWidth - 64, 260), 540)
+  );
+
+  const handleLayout = (e: LayoutChangeEvent) => {
+    const w = Math.floor(e.nativeEvent.layout.width);
+    if (w > 120 && Math.abs(w - chartWidth) > 4) {
+      setChartWidth(w);
+    }
+  };
+
+  if (!data || data.length === 0) {
+    return (
+      <View style={styles.emptyWrap}>
+        <Text style={styles.emptyText}>No forecast points available.</Text>
+      </View>
+    );
+  }
+
+  const chartHeight = 210;
+  const padLeft = 42;
   const padRight = 14;
-  const padTop = 20;
+  const padTop = 22;
   const padBottom = 28;
 
   const plotW = chartWidth - padLeft - padRight;
   const plotH = chartHeight - padTop - padBottom;
 
   const allVals = data.flatMap((d) => [d.balance, d.mitigatedBalance]);
-  const maxVal = Math.max(48000, ...allVals, safetyBuffer + 5000);
+  const rawMax = Math.max(20000, ...allVals, safetyBuffer * 1.15);
+  const maxVal = Math.ceil(rawMax / 5000) * 5000;
   const minVal = 0;
 
   const getX = (index: number) =>
@@ -44,7 +63,7 @@ export const ForecastChart: React.FC<ForecastChartProps> = ({
 
   const getY = (val: number) => {
     const clamped = Math.max(minVal, Math.min(maxVal, val));
-    const ratio = (clamped - minVal) / (maxVal - minVal);
+    const ratio = (clamped - minVal) / Math.max(maxVal - minVal, 1);
     return padTop + plotH - ratio * plotH;
   };
 
@@ -75,16 +94,18 @@ export const ForecastChart: React.FC<ForecastChartProps> = ({
 
   const mitigatedPath = buildPath(mitigatedPoints);
   const bufferY = getY(safetyBuffer);
+  const bufferLabelY = Math.max(padTop + 10, bufferY - 6);
+
   const lowestIdx = data.reduce(
     (minIdx, pt, idx, arr) => (pt.balance < arr[minIdx].balance ? idx : minIdx),
     0
   );
-  const lowestPoint = data.length > 0 ? mainPoints[lowestIdx] : null;
+  const lowestPoint = mainPoints[lowestIdx];
 
-  const yTicks = [0, 10000, 20000, 30000, 40000];
+  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((r) => Math.round(maxVal * r));
 
   return (
-    <View style={styles.container}>
+    <View style={styles.container} onLayout={handleLayout}>
       <Svg width={chartWidth} height={chartHeight}>
         <Defs>
           <LinearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
@@ -113,7 +134,7 @@ export const ForecastChart: React.FC<ForecastChartProps> = ({
                 fill={COLORS.textMuted}
                 textAnchor="end"
               >
-                {tick === 0 ? '0' : `${tick / 1000}k`}
+                {tick === 0 ? '0' : `${(tick / 1000).toFixed(tick >= 10000 ? 0 : 1)}k`}
               </SvgText>
             </React.Fragment>
           );
@@ -124,7 +145,7 @@ export const ForecastChart: React.FC<ForecastChartProps> = ({
           x={padLeft}
           y={bufferY}
           width={plotW}
-          height={padTop + plotH - bufferY}
+          height={Math.max(0, padTop + plotH - bufferY)}
           fill={COLORS.rose}
           opacity={0.05}
         />
@@ -139,12 +160,12 @@ export const ForecastChart: React.FC<ForecastChartProps> = ({
         />
         <SvgText
           x={padLeft + 6}
-          y={bufferY - 6}
+          y={bufferLabelY}
           fontSize={10}
           fontWeight="700"
           fill="#B45309"
         >
-          {`Safety buffer: ₹${(safetyBuffer / 1000).toFixed(0)}k`}
+          {`Safety buffer: ₹${(safetyBuffer / 1000).toFixed(1)}k`}
         </SvgText>
 
         {/* Area & main projected line */}
@@ -200,7 +221,7 @@ export const ForecastChart: React.FC<ForecastChartProps> = ({
         {lowestPoint && lowestPoint.raw.balance < safetyBuffer ? (
           <SvgText
             x={lowestPoint.x}
-            y={lowestPoint.y - 12}
+            y={Math.max(padTop + 10, lowestPoint.y - 12)}
             fontSize={10}
             fontWeight="800"
             fill={COLORS.rose}
@@ -233,7 +254,16 @@ export const ForecastChart: React.FC<ForecastChartProps> = ({
 
 const styles = StyleSheet.create({
   container: {
+    width: '100%',
     alignItems: 'center',
+  },
+  emptyWrap: {
+    paddingVertical: 32,
+    alignItems: 'center',
+  },
+  emptyText: {
+    fontSize: 12,
+    color: COLORS.textMuted,
   },
   legendRow: {
     flexDirection: 'row',

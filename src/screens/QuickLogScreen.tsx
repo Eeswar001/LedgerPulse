@@ -43,9 +43,9 @@ const PAYMENT_METHODS: PaymentMethod[] = ['UPI', 'Cash', 'Credit (AR/AP)'];
 export const QuickLogScreen: React.FC = () => {
   const navigation = useNavigation<NavProp>();
   const route = useRoute<LogRoute>();
-  const { mlAutoTag, addTransaction, isOffline } = useLedger();
+  const { mlAutoTag, addTransaction, isOffline, activeTier, setActiveTier } = useLedger();
 
-  const [tier, setTier] = useState<Tier>(route.params?.presetTier ?? 'personal');
+  const [tier, setTier] = useState<Tier>(route.params?.presetTier ?? activeTier);
   const [txType, setTxType] = useState<TransactionType>('expense');
   const [amountText, setAmountText] = useState('');
   const [merchant, setMerchant] = useState('');
@@ -71,8 +71,11 @@ export const QuickLogScreen: React.FC = () => {
   useEffect(() => {
     if (route.params?.presetTier) {
       setTier(route.params.presetTier);
+      setActiveTier(route.params.presetTier);
+    } else {
+      setTier(activeTier);
     }
-  }, [route.params?.presetTier]);
+  }, [route.params?.presetTier, activeTier]);
 
   useEffect(() => {
     const localTag = mlAutoTag(merchant, tier);
@@ -306,7 +309,13 @@ export const QuickLogScreen: React.FC = () => {
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
       <StatusHeader subtitle="Quick Log & Auto-Capture" />
-      <TierSwitcher activeTier={tier} onSelectTier={setTier} />
+      <TierSwitcher
+        activeTier={tier}
+        onSelectTier={(nextTier) => {
+          setTier(nextTier);
+          setActiveTier(nextTier);
+        }}
+      />
 
       <KeyboardAvoidingView
         style={{ flex: 1 }}

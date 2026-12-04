@@ -20,6 +20,7 @@ type Props = NativeStackScreenProps<RootStackParamList, 'MsmeCashFlow'>;
 export const MsmeCashFlowScreen: React.FC<Props> = ({ navigation }) => {
   const {
     setActiveTier,
+    msmeNetBalance,
     msmeDailySales,
     msmeStockRestock,
     msmeReceivables,
@@ -36,6 +37,14 @@ export const MsmeCashFlowScreen: React.FC<Props> = ({ navigation }) => {
     } else if (tier === 'family') {
       navigation.replace('FamilyGate');
     }
+  };
+
+  const handleLogMsme = () => {
+    setActiveTier('msme');
+    navigation.navigate('MainTabs', {
+      screen: 'Log',
+      params: { presetTier: 'msme' },
+    } as any);
   };
 
   const netToday = msmeDailySales - msmeStockRestock;
@@ -57,7 +66,20 @@ export const MsmeCashFlowScreen: React.FC<Props> = ({ navigation }) => {
       >
         {/* Shop Khata Hero Card */}
         <View style={styles.khataCard}>
-          <Text style={styles.khataLabel}>Shop Khata • Today's Pulse</Text>
+          <View style={styles.khataTop}>
+            <View>
+              <Text style={styles.khataLabel}>MSME Checking Account</Text>
+              <Text style={styles.khataBalance}>{formatINR(msmeNetBalance)}</Text>
+            </View>
+            <TouchableOpacity
+              style={styles.logBtn}
+              onPress={handleLogMsme}
+              activeOpacity={0.85}
+            >
+              <Ionicons name="add-circle" size={14} color={COLORS.navy} />
+              <Text style={styles.logBtnText}>+ Log MSME</Text>
+            </TouchableOpacity>
+          </View>
           <View style={styles.khataRow}>
             <View style={styles.khataStat}>
               <Text style={styles.statCaption}>Daily Sales</Text>
@@ -129,8 +151,17 @@ export const MsmeCashFlowScreen: React.FC<Props> = ({ navigation }) => {
         </TouchableOpacity>
 
         {/* Recent Stock & Bills */}
-        <Text style={styles.sectionTitle}>Recent Stock & Bills</Text>
+        <Text style={styles.sectionTitle}>
+          MSME Account Transactions ({msmeTxs.length})
+        </Text>
         <View style={styles.txList}>
+          {msmeTxs.length === 0 ? (
+            <View style={styles.emptyCard}>
+              <Text style={styles.emptyText}>
+                No MSME transactions yet. Tap "+ Log MSME" above to add sales or stock restocks.
+              </Text>
+            </View>
+          ) : null}
           {msmeTxs.map((tx) => {
             const isIncome = tx.type === 'income';
             return (
@@ -194,9 +225,34 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '700',
     color: '#94A3B8',
-    marginBottom: 12,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
+  },
+  khataTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: 14,
+  },
+  khataBalance: {
+    marginTop: 4,
+    fontSize: 28,
+    fontWeight: '800',
+    color: COLORS.textInverse,
+  },
+  logBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: '#34D399',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+  },
+  logBtnText: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: COLORS.navy,
   },
   khataRow: {
     flexDirection: 'row',
@@ -332,5 +388,19 @@ const styles = StyleSheet.create({
   txAmount: {
     fontSize: 14,
     fontWeight: '800',
+  },
+  emptyCard: {
+    backgroundColor: COLORS.surface,
+    borderRadius: 14,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    alignItems: 'center',
+  },
+  emptyText: {
+    fontSize: 12,
+    color: COLORS.textMuted,
+    textAlign: 'center',
+    fontWeight: '600',
   },
 });

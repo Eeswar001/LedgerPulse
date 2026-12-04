@@ -150,6 +150,34 @@ export const ForecastScreen: React.FC<Props> = ({ navigation }) => {
             thumbColor={showMitigated ? COLORS.emerald : '#F1F5F9'}
           />
         </View>
+
+        {/* Day-by-Day Projection Breakdown */}
+        <View style={styles.tableCard}>
+          <Text style={styles.tableTitle}>30-Day Milestone Breakdown</Text>
+          {forecastData.map((pt) => (
+            <View key={pt.day} style={styles.tableRow}>
+              <Text style={styles.tableDay}>{pt.label}</Text>
+              <Text
+                style={[
+                  styles.tableVal,
+                  {
+                    color:
+                      pt.balance < safetyBuffer
+                        ? COLORS.rose
+                        : COLORS.textPrimary,
+                  },
+                ]}
+              >
+                {formatINR(pt.balance)}
+              </Text>
+              {showMitigated ? (
+                <Text style={styles.tableMit}>
+                  → {formatINR(pt.mitigatedBalance)}
+                </Text>
+              ) : null}
+            </View>
+          ))}
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -287,5 +315,44 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: COLORS.textMuted,
     lineHeight: 17,
+  },
+  tableCard: {
+    backgroundColor: COLORS.surface,
+    borderRadius: 16,
+    padding: 15,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    gap: 8,
+    ...SHADOWS.card,
+  },
+  tableTitle: {
+    fontSize: 13,
+    fontWeight: '800',
+    color: COLORS.textPrimary,
+    marginBottom: 4,
+  },
+  tableRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 5,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.surfaceMuted,
+  },
+  tableDay: {
+    width: 44,
+    fontSize: 12,
+    fontWeight: '700',
+    color: COLORS.textSecondary,
+  },
+  tableVal: {
+    flex: 1,
+    fontSize: 13,
+    fontWeight: '800',
+  },
+  tableMit: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: COLORS.emerald,
   },
 });

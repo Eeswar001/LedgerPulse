@@ -72,7 +72,7 @@ export const HomeDashboardScreen: React.FC = () => {
         {/* Hero Net Balance Card */}
         <View style={styles.balanceCard}>
           <View style={styles.balanceTopRow}>
-            <Text style={styles.balanceLabel}>Personal Net Balance</Text>
+            <Text style={styles.balanceLabel}>Personal Checking Account</Text>
             <View style={styles.bufferPill}>
               <Ionicons name="shield-checkmark" size={12} color="#6EE7B7" />
               <Text style={styles.bufferText}>
@@ -186,7 +186,9 @@ export const HomeDashboardScreen: React.FC = () => {
 
         {/* ML Auto-Tagged Transactions */}
         <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>ML Auto-Tagged Transactions</Text>
+          <Text style={styles.sectionTitle}>
+            Personal Transactions ({personalTxs.length})
+          </Text>
           <View style={styles.mlBadge}>
             <Ionicons name="sparkles" size={11} color={COLORS.violet} />
             <Text style={styles.mlBadgeText}>TF-IDF + Regex</Text>
