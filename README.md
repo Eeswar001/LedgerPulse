@@ -25,7 +25,7 @@
 
 ## ✨ Overview
 
-**LedgerPulse** (`PS-FIN-01`) is an intelligent, offline-first financial management ecosystem that unifies **Personal expenses**, **Family teen allowances**, and **MSME / Kirana shop cash flow** into a single immutable double-entry ledger.
+**LedgerPulse** (`PS-FIN-01`) is an intelligent, offline-first financial management ecosystem that unifies **Personal expenses**, **Family teen allowances**, and **MSME / Kirana shop cash flow** into a single immutable double-entry ledger
 
 It eliminates fragmented money tracking by combining:
 - **Zero-effort transaction capture** (Camera UPI QR, Bank SMS parser, Android SMS bridge, Free Local Receipt OCR)
