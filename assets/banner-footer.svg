@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 90" width="1200" height="90" role="img" aria-label="LedgerPulse Footer">
+  <defs>
+    <linearGradient id="footGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#064E3B" />
+      <stop offset="50%" stop-color="#1C2541" />
+      <stop offset="100%" stop-color="#0B132B" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="90" rx="14" fill="url(#footGrad)" />
+  <text x="600" y="51" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#6EE7B7" letter-spacing="0.8">
+    BUILT WITH EXPO • FASTAPI • SCIKIT-LEARN • SUPABASE • SQLITE
+  </text>
+</svg>

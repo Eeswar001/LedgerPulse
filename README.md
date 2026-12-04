@@ -1,7 +1,7 @@
 <div align="center">
 
-<!-- Animated Wave Header -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B132B,50:1C2541,100:059669&height=190&section=header&text=LedgerPulse&fontSize=54&fontColor=34D399&fontAlignY=38&desc=Unified%20AI%20Finance%20OS%20for%20Personal%2C%20Family%20%26%20MSME&descAlignY=62&descSize=16&animation=fadeIn" width="100%" />
+<!-- Animated Local SVG Header -->
+<img src="./assets/banner-header.svg" alt="LedgerPulse Banner" width="100%" />
 
 <!-- Animated Typing Tagline -->
 <a href="https://github.com/Harigowtham14-05-2005/LedgerPulse">
@@ -213,5 +213,5 @@ npx expo start -c
 ---
 
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:059669,50:1C2541,100:0B132B&height=100&section=footer" width="100%" />
+  <img src="./assets/banner-footer.svg" alt="LedgerPulse Footer" width="100%" />
 </div>
