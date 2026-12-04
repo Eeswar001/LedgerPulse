@@ -236,6 +236,7 @@ export const AuthScreen: React.FC<Props> = ({ navigation, route }) => {
                       placeholder="e.g. Hari Gowtham"
                       placeholderTextColor={COLORS.textMuted}
                       autoCapitalize="words"
+                      accessibilityLabel="Full name"
                     />
 
                     <Text style={styles.label}>Shop / Business Name (Optional)</Text>
@@ -245,6 +246,7 @@ export const AuthScreen: React.FC<Props> = ({ navigation, route }) => {
                       onChangeText={setBusinessName}
                       placeholder="e.g. Sri Murugan Kirana"
                       placeholderTextColor={COLORS.textMuted}
+                      accessibilityLabel="Shop or business name"
                     />
                   </>
                 ) : null}
@@ -258,6 +260,7 @@ export const AuthScreen: React.FC<Props> = ({ navigation, route }) => {
                   placeholderTextColor={COLORS.textMuted}
                   keyboardType="email-address"
                   autoCapitalize="none"
+                  accessibilityLabel="Email address"
                 />
 
                 <Text style={styles.label}>Password</Text>
@@ -268,6 +271,7 @@ export const AuthScreen: React.FC<Props> = ({ navigation, route }) => {
                   placeholder="Minimum 6 characters"
                   placeholderTextColor={COLORS.textMuted}
                   secureTextEntry
+                  accessibilityLabel="Password"
                 />
 
                 <TouchableOpacity

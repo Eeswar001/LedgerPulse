@@ -171,6 +171,7 @@ export const FamilyGateScreen: React.FC<Props> = ({ navigation }) => {
               onChangeText={setTeenNameInput}
               placeholder="Teen / Member Name"
               placeholderTextColor={COLORS.textMuted}
+              accessibilityLabel="Teen or family member name"
             />
             <TextInput
               style={styles.reqInput}
@@ -178,6 +179,7 @@ export const FamilyGateScreen: React.FC<Props> = ({ navigation }) => {
               onChangeText={setMerchantInput}
               placeholder="Merchant / Purpose"
               placeholderTextColor={COLORS.textMuted}
+              accessibilityLabel="Merchant or purchase purpose"
             />
             <TextInput
               style={styles.reqInput}
@@ -186,6 +188,7 @@ export const FamilyGateScreen: React.FC<Props> = ({ navigation }) => {
               keyboardType="numeric"
               placeholder="Amount (₹)"
               placeholderTextColor={COLORS.textMuted}
+              accessibilityLabel="Request amount in rupees"
             />
             <TouchableOpacity
               style={styles.createReqBtn}

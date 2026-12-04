@@ -249,6 +249,7 @@ export const BudgetsGoalsScreen: React.FC<Props> = ({ navigation }) => {
                     onChangeText={setBCategory}
                     placeholder="Category name"
                     placeholderTextColor={COLORS.textMuted}
+                    accessibilityLabel="Budget category name"
                   />
                   <TextInput
                     style={styles.input}
@@ -257,6 +258,7 @@ export const BudgetsGoalsScreen: React.FC<Props> = ({ navigation }) => {
                     keyboardType="numeric"
                     placeholder="Monthly limit (₹)"
                     placeholderTextColor={COLORS.textMuted}
+                    accessibilityLabel="Monthly budget limit in rupees"
                   />
                   <TouchableOpacity
                     style={styles.submitBtn}
@@ -376,6 +378,7 @@ export const BudgetsGoalsScreen: React.FC<Props> = ({ navigation }) => {
                     onChangeText={setGTitle}
                     placeholder="Goal name (e.g. Emergency Fund, Teen Laptop)"
                     placeholderTextColor={COLORS.textMuted}
+                    accessibilityLabel="Savings goal title"
                   />
                   <TextInput
                     style={styles.input}
@@ -384,6 +387,7 @@ export const BudgetsGoalsScreen: React.FC<Props> = ({ navigation }) => {
                     keyboardType="numeric"
                     placeholder="Target amount (₹)"
                     placeholderTextColor={COLORS.textMuted}
+                    accessibilityLabel="Savings goal target amount in rupees"
                   />
                   <TouchableOpacity
                     style={styles.submitBtn}

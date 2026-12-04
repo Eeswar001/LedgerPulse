@@ -115,9 +115,13 @@ def _init_sqlite() -> None:
             );
             """
         )
-        for tbl in ("ledger_transactions", "teen_approval_requests", "anomaly_alerts"):
+        for stmt in (
+            "ALTER TABLE ledger_transactions ADD COLUMN user_id TEXT",
+            "ALTER TABLE teen_approval_requests ADD COLUMN user_id TEXT",
+            "ALTER TABLE anomaly_alerts ADD COLUMN user_id TEXT",
+        ):
             try:
-                conn.execute(f"ALTER TABLE {tbl} ADD COLUMN user_id TEXT")
+                conn.execute(stmt)
             except sqlite3.OperationalError:
                 pass
 

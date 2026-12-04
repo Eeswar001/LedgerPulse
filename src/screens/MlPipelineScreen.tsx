@@ -157,6 +157,7 @@ export const MlPipelineScreen: React.FC<Props> = ({ navigation }) => {
             onChangeText={setMerchant}
             placeholder="Merchant description (e.g. Swiggy, Wholesale rice)"
             placeholderTextColor={COLORS.textMuted}
+            accessibilityLabel="Merchant description for ML test"
           />
           <View style={styles.rowInputs}>
             <View style={{ flex: 1 }}>
@@ -168,6 +169,7 @@ export const MlPipelineScreen: React.FC<Props> = ({ navigation }) => {
                 keyboardType="numeric"
                 placeholder="12500"
                 placeholderTextColor={COLORS.textMuted}
+                accessibilityLabel="Amount in rupees for anomaly test"
               />
             </View>
             <View style={{ width: 95 }}>
@@ -179,6 +181,7 @@ export const MlPipelineScreen: React.FC<Props> = ({ navigation }) => {
                 keyboardType="numeric"
                 placeholder="2"
                 placeholderTextColor={COLORS.textMuted}
+                accessibilityLabel="Hour of day from 0 to 23"
               />
             </View>
           </View>

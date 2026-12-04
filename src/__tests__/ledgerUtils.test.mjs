@@ -45,3 +45,11 @@ test('formatINR formats Indian Rupee numbers with optional signs', () => {
   assert.equal(formatINR(1250, true), '+₹1,250');
   assert.equal(formatINR(-640, true), '-₹640');
 });
+
+test('parseUpiQrPayload handles UPI QR without amount and parseIndianBankSms handles empty text', () => {
+  const noAmt = parseUpiQrPayload('upi://pay?pa=shop@upi&pn=Kirana%20Mart');
+  assert.ok(noAmt);
+  assert.equal(noAmt.merchant, 'Kirana Mart');
+  assert.equal(noAmt.amount, undefined);
+  assert.equal(parseIndianBankSms(''), null);
+});

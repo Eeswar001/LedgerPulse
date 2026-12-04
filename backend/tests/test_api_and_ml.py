@@ -131,6 +131,39 @@ class TestLedgerPulseBackend(unittest.TestCase):
         self.assertEqual(sync.status_code, 200)
         self.assertEqual(sync.json()["skipped_idempotent"], 1)
 
+    def test_duplicate_guard_and_ml_metrics(self):
+        payload = {
+            "tier": "msme",
+            "type": "expense",
+            "merchant": "Duplicate Guard Vendor",
+            "amount": 950.0,
+            "payment_method": "UPI",
+            "duplicate_guard_enabled": True,
+        }
+        first = self.client.post("/transactions", json=payload)
+        self.assertEqual(first.status_code, 200)
+        self.assertEqual(first.json()["status"], "saved")
+
+        second = self.client.post("/transactions", json=payload)
+        self.assertEqual(second.status_code, 200)
+        self.assertEqual(second.json()["status"], "blocked_duplicate")
+
+        metrics = self.client.get("/ml/metrics")
+        self.assertEqual(metrics.status_code, 200)
+        self.assertGreater(metrics.json()["dataset_rows"], 0)
+
+    def test_teen_request_workflow(self):
+        demo = self.client.post("/teen-requests/demo?daily_cap=500")
+        self.assertEqual(demo.status_code, 200)
+        req_id = demo.json()["request"]["id"]
+
+        decision = self.client.post(
+            f"/teen-requests/{req_id}/decision",
+            json={"decision": "approved"},
+        )
+        self.assertEqual(decision.status_code, 200)
+        self.assertEqual(decision.json()["request"]["status"], "approved")
+
 
 if __name__ == "__main__":
     unittest.main()

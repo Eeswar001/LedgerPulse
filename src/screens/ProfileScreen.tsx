@@ -177,6 +177,7 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
             onChangeText={setFullName}
             placeholder="Your full name"
             placeholderTextColor={COLORS.textMuted}
+            accessibilityLabel="Full name"
           />
 
           <Text style={styles.label}>Shop / Business Name</Text>
@@ -186,6 +187,7 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
             onChangeText={setBusinessName}
             placeholder="Optional MSME shop name"
             placeholderTextColor={COLORS.textMuted}
+            accessibilityLabel="Shop or business name"
           />
 
           <Text style={styles.label}>Default Starting Mode</Text>
@@ -222,6 +224,7 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
             keyboardType="numeric"
             placeholder="10000"
             placeholderTextColor={COLORS.textMuted}
+            accessibilityLabel="Safety buffer in rupees"
           />
 
           <Text style={styles.label}>Teen Daily Cap (₹)</Text>
@@ -232,6 +235,7 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
             keyboardType="numeric"
             placeholder="500"
             placeholderTextColor={COLORS.textMuted}
+            accessibilityLabel="Teen daily cap in rupees"
           />
 
           <View style={styles.switchRow}>
