@@ -111,6 +111,8 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
           style={styles.backBtn}
           onPress={() => navigation.goBack()}
           activeOpacity={0.75}
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
         >
           <Ionicons name="chevron-back" size={20} color={COLORS.textPrimary} />
           <Text style={styles.backText}>Back</Text>
@@ -258,6 +260,8 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
           onPress={handleSave}
           disabled={saving}
           activeOpacity={0.88}
+          accessibilityRole="button"
+          accessibilityLabel="Save profile changes"
         >
           {saving ? (
             <ActivityIndicator color={COLORS.textInverse} />
@@ -274,6 +278,8 @@ export const ProfileScreen: React.FC<Props> = ({ navigation }) => {
             style={styles.signOutBtn}
             onPress={() => void handleSignOut()}
             activeOpacity={0.85}
+            accessibilityRole="button"
+            accessibilityLabel="Sign out of LedgerPulse"
           >
             <Ionicons name="log-out-outline" size={18} color={COLORS.rose} />
             <Text style={styles.signOutText}>Sign Out</Text>

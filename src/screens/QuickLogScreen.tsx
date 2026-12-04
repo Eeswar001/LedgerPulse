@@ -334,6 +334,8 @@ export const QuickLogScreen: React.FC = () => {
               style={styles.autoBtn}
               onPress={() => void handleOpenQrScanner()}
               activeOpacity={0.85}
+              accessibilityRole="button"
+              accessibilityLabel="Scan UPI QR code with camera"
             >
               <Ionicons name="qr-code-outline" size={17} color={COLORS.primary} />
               <Text style={styles.autoBtnText}>Scan UPI QR</Text>
@@ -343,6 +345,8 @@ export const QuickLogScreen: React.FC = () => {
               style={styles.autoBtn}
               onPress={() => setSmsModalOpen(true)}
               activeOpacity={0.85}
+              accessibilityRole="button"
+              accessibilityLabel="Paste bank or UPI SMS alert"
             >
               <Ionicons name="chatbox-ellipses-outline" size={17} color={COLORS.violet} />
               <Text style={styles.autoBtnText}>Paste SMS</Text>
@@ -353,6 +357,8 @@ export const QuickLogScreen: React.FC = () => {
               onPress={() => void handleScanReceiptPhoto()}
               disabled={autoCaptureBusy}
               activeOpacity={0.85}
+              accessibilityRole="button"
+              accessibilityLabel="Scan bill or receipt photo"
             >
               <Ionicons name="receipt-outline" size={17} color={COLORS.emerald} />
               <Text style={styles.autoBtnText}>
@@ -364,6 +370,8 @@ export const QuickLogScreen: React.FC = () => {
               style={styles.autoBtn}
               onPress={() => void handleSetupAutoSms()}
               activeOpacity={0.85}
+              accessibilityRole="button"
+              accessibilityLabel="Configure Android automatic SMS capture"
             >
               <Ionicons name="phone-portrait-outline" size={17} color={COLORS.amber} />
               <Text style={styles.autoBtnText}>Auto SMS</Text>
@@ -381,6 +389,9 @@ export const QuickLogScreen: React.FC = () => {
                 style={[styles.typeBtn, active && styles.typeBtnActive]}
                 onPress={() => setTxType(t)}
                 activeOpacity={0.85}
+                accessibilityRole="tab"
+                accessibilityLabel={t === 'expense' ? 'Debit Expense' : 'Credit Income'}
+                accessibilityState={{ selected: active }}
               >
                 <Text style={[styles.typeText, active && styles.typeTextActive]}>
                   {t === 'expense' ? 'Debit (Expense)' : 'Credit (Income)'}
@@ -402,6 +413,7 @@ export const QuickLogScreen: React.FC = () => {
               keyboardType="numeric"
               placeholder="0"
               placeholderTextColor={COLORS.textMuted}
+              accessibilityLabel="Transaction amount in rupees"
             />
           </View>
         </View>
@@ -415,6 +427,7 @@ export const QuickLogScreen: React.FC = () => {
             onChangeText={setMerchant}
             placeholder="e.g. Metro Wholesale, Swiggy Instamart..."
             placeholderTextColor={COLORS.textMuted}
+            accessibilityLabel="Merchant or transaction description"
           />
 
           <View style={styles.mlPreviewBox}>
@@ -465,6 +478,9 @@ export const QuickLogScreen: React.FC = () => {
                   style={[styles.methodChip, selected && styles.methodChipSelected]}
                   onPress={() => setPaymentMethod(method)}
                   activeOpacity={0.85}
+                  accessibilityRole="radio"
+                  accessibilityLabel={`Payment method ${method}`}
+                  accessibilityState={{ selected }}
                 >
                   <Text
                     style={[
@@ -484,6 +500,8 @@ export const QuickLogScreen: React.FC = () => {
           style={styles.saveBtn}
           onPress={handleSave}
           activeOpacity={0.88}
+          accessibilityRole="button"
+          accessibilityLabel={isOffline ? 'Queue in Offline SQLite Outbox' : 'Save to Double-Entry Ledger'}
         >
           <Ionicons
             name={isOffline ? 'cloud-offline-outline' : 'checkmark-circle'}

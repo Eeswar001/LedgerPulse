@@ -59,6 +59,8 @@ export const AiGuardScreen: React.FC = () => {
             style={styles.pipelineBtn}
             onPress={() => navigation.navigate('MlPipeline')}
             activeOpacity={0.85}
+            accessibilityRole="button"
+            accessibilityLabel="Inspect Live 3-Model ML Pipeline"
           >
             <Ionicons name="analytics-outline" size={15} color={COLORS.navy} />
             <Text style={styles.pipelineBtnText}>
@@ -134,6 +136,8 @@ export const AiGuardScreen: React.FC = () => {
                     style={styles.primaryAction}
                     onPress={() => resolveAnomaly(alert.id, 'blocked')}
                     activeOpacity={0.85}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Block duplicate ${alert.merchant}`}
                   >
                     <Text style={styles.primaryActionText}>Block Duplicate</Text>
                   </TouchableOpacity>
@@ -141,6 +145,8 @@ export const AiGuardScreen: React.FC = () => {
                     style={styles.secondaryAction}
                     onPress={() => resolveAnomaly(alert.id, 'overridden')}
                     activeOpacity={0.85}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Override duplicate check for ${alert.merchant}`}
                   >
                     <Text style={styles.secondaryActionText}>
                       Override (1-Tap)
@@ -153,6 +159,8 @@ export const AiGuardScreen: React.FC = () => {
                     style={styles.secondaryAction}
                     onPress={() => resolveAnomaly(alert.id, 'confirmed')}
                     activeOpacity={0.85}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Confirm legitimate transaction ${alert.merchant}`}
                   >
                     <Text style={styles.secondaryActionText}>Confirm Legit</Text>
                   </TouchableOpacity>
@@ -160,6 +168,8 @@ export const AiGuardScreen: React.FC = () => {
                     style={styles.dangerAction}
                     onPress={() => resolveAnomaly(alert.id, 'flagged')}
                     activeOpacity={0.85}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Flag fraud for ${alert.merchant}`}
                   >
                     <Text style={styles.primaryActionText}>Flag Fraud</Text>
                   </TouchableOpacity>

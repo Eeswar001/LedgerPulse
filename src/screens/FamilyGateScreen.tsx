@@ -101,6 +101,8 @@ export const FamilyGateScreen: React.FC<Props> = ({ navigation }) => {
               style={styles.logBtn}
               onPress={handleLogFamily}
               activeOpacity={0.85}
+              accessibilityRole="button"
+              accessibilityLabel="Log new family transaction"
             >
               <Ionicons name="add-circle" size={14} color={COLORS.navy} />
               <Text style={styles.logBtnText}>+ Log Family</Text>
@@ -151,6 +153,8 @@ export const FamilyGateScreen: React.FC<Props> = ({ navigation }) => {
             style={styles.demoBtn}
             onPress={() => setShowNewForm(!showNewForm)}
             activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityLabel={showNewForm ? 'Cancel new teen request' : 'Create new teen spend request'}
           >
             <Ionicons name={showNewForm ? 'close' : 'add'} size={14} color={COLORS.violet} />
             <Text style={styles.demoBtnText}>
@@ -246,6 +250,8 @@ export const FamilyGateScreen: React.FC<Props> = ({ navigation }) => {
                     style={styles.approveBtn}
                     onPress={() => resolveTeenRequest(req.id, 'approved')}
                     activeOpacity={0.85}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Approve ${req.teenName} request for ${req.amount} rupees`}
                   >
                     <Ionicons name="checkmark" size={16} color={COLORS.textInverse} />
                     <Text style={styles.actionText}>Approve</Text>
@@ -254,6 +260,8 @@ export const FamilyGateScreen: React.FC<Props> = ({ navigation }) => {
                     style={styles.denyBtn}
                     onPress={() => resolveTeenRequest(req.id, 'denied')}
                     activeOpacity={0.85}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Deny ${req.teenName} request`}
                   >
                     <Ionicons name="close" size={16} color={COLORS.textInverse} />
                     <Text style={styles.actionText}>Deny</Text>

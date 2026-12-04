@@ -75,6 +75,8 @@ export const MsmeCashFlowScreen: React.FC<Props> = ({ navigation }) => {
               style={styles.logBtn}
               onPress={handleLogMsme}
               activeOpacity={0.85}
+              accessibilityRole="button"
+              accessibilityLabel="Log new MSME transaction"
             >
               <Ionicons name="add-circle" size={14} color={COLORS.navy} />
               <Text style={styles.logBtnText}>+ Log MSME</Text>
@@ -109,6 +111,8 @@ export const MsmeCashFlowScreen: React.FC<Props> = ({ navigation }) => {
           style={styles.runwayCard}
           activeOpacity={0.88}
           onPress={() => navigation.navigate('Forecast')}
+          accessibilityRole="button"
+          accessibilityLabel="View 30-day AR/AP cash-flow forecast"
         >
           <View style={styles.runwayTop}>
             <View style={styles.runwayTitleRow}>

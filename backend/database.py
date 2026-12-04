@@ -115,6 +115,11 @@ def _init_sqlite() -> None:
             );
             """
         )
+        for tbl in ("ledger_transactions", "teen_approval_requests", "anomaly_alerts"):
+            try:
+                conn.execute(f"ALTER TABLE {tbl} ADD COLUMN user_id TEXT")
+            except sqlite3.OperationalError:
+                pass
 
 
 def init_db() -> None:

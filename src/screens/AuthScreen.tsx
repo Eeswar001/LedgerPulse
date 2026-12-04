@@ -127,6 +127,8 @@ export const AuthScreen: React.FC<Props> = ({ navigation, route }) => {
             style={styles.backRow}
             onPress={() => navigation.goBack()}
             activeOpacity={0.7}
+            accessibilityRole="button"
+            accessibilityLabel="Go back"
           >
             <Ionicons name="chevron-back" size={20} color={COLORS.textInverse} />
             <Text style={styles.backText}>Back</Text>
@@ -168,6 +170,8 @@ export const AuthScreen: React.FC<Props> = ({ navigation, route }) => {
                 onPress={handleCheckVerified}
                 disabled={loading}
                 activeOpacity={0.88}
+                accessibilityRole="button"
+                accessibilityLabel="I have verified my email, continue to onboarding"
               >
                 {loading ? (
                   <ActivityIndicator color={COLORS.navy} />
@@ -184,6 +188,8 @@ export const AuthScreen: React.FC<Props> = ({ navigation, route }) => {
                 onPress={handleResend}
                 disabled={loading}
                 activeOpacity={0.8}
+                accessibilityRole="button"
+                accessibilityLabel="Resend verification email"
               >
                 <Text style={styles.resendText}>Resend Verification Link</Text>
               </TouchableOpacity>
@@ -207,6 +213,9 @@ export const AuthScreen: React.FC<Props> = ({ navigation, route }) => {
                       style={[styles.modeBtn, active && styles.modeBtnActive]}
                       onPress={() => setMode(tab)}
                       activeOpacity={0.85}
+                      accessibilityRole="tab"
+                      accessibilityLabel={tab === 'signup' ? 'Sign Up' : 'Sign In'}
+                      accessibilityState={{ selected: active }}
                     >
                       <Text style={[styles.modeText, active && styles.modeTextActive]}>
                         {tab === 'signup' ? 'Sign Up' : 'Sign In'}
@@ -266,6 +275,8 @@ export const AuthScreen: React.FC<Props> = ({ navigation, route }) => {
                   onPress={handleSubmit}
                   disabled={loading}
                   activeOpacity={0.88}
+                  accessibilityRole="button"
+                  accessibilityLabel={mode === 'signup' ? 'Create Account and Continue' : 'Sign In to Ledger'}
                 >
                   {loading ? (
                     <ActivityIndicator color={COLORS.navy} />

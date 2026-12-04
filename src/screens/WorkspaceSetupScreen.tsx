@@ -99,6 +99,8 @@ export const WorkspaceSetupScreen: React.FC<Props> = ({ navigation }) => {
           style={styles.backRow}
           onPress={() => navigation.goBack()}
           activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
         >
           <Ionicons name="chevron-back" size={20} color={COLORS.textPrimary} />
           <Text style={styles.backText}>Back</Text>
@@ -119,6 +121,9 @@ export const WorkspaceSetupScreen: React.FC<Props> = ({ navigation }) => {
                 style={[styles.modeCard, selected && styles.modeCardSelected]}
                 onPress={() => setStartingMode(mode.id)}
                 activeOpacity={0.85}
+                accessibilityRole="radio"
+                accessibilityLabel={mode.title}
+                accessibilityState={{ selected }}
               >
                 <View style={styles.modeHeader}>
                   <View
@@ -175,6 +180,7 @@ export const WorkspaceSetupScreen: React.FC<Props> = ({ navigation }) => {
               keyboardType="numeric"
               placeholder="10000"
               placeholderTextColor={COLORS.textMuted}
+              accessibilityLabel="Safety Buffer amount in rupees"
             />
           </View>
         </View>
@@ -191,6 +197,7 @@ export const WorkspaceSetupScreen: React.FC<Props> = ({ navigation }) => {
             onValueChange={setOfflineEnabled}
             trackColor={{ false: COLORS.border, true: '#93C5FD' }}
             thumbColor={offlineEnabled ? COLORS.primary : '#F1F5F9'}
+            accessibilityLabel="Enable Offline SQLite Outbox"
           />
         </View>
 
@@ -198,6 +205,8 @@ export const WorkspaceSetupScreen: React.FC<Props> = ({ navigation }) => {
           style={styles.continueButton}
           onPress={handleContinue}
           activeOpacity={0.88}
+          accessibilityRole="button"
+          accessibilityLabel="Continue to Ledger"
         >
           <Text style={styles.continueText}>Continue to Ledger</Text>
           <Ionicons name="arrow-forward" size={18} color={COLORS.textInverse} />

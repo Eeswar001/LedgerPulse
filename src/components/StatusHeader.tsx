@@ -39,6 +39,8 @@ export const StatusHeader: React.FC<StatusHeaderProps> = ({
             onPress={onPressGuard}
             style={styles.guardPill}
             activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityLabel={`AI Guard alerts, ${pendingAnomalies} pending`}
           >
             <Ionicons name="shield-half" size={13} color={COLORS.rose} />
             <Text style={styles.guardText}>{pendingAnomalies}</Text>
@@ -52,6 +54,9 @@ export const StatusHeader: React.FC<StatusHeaderProps> = ({
             isOffline ? styles.syncPillOffline : styles.syncPillOnline,
           ]}
           activeOpacity={0.8}
+          accessibilityRole="switch"
+          accessibilityLabel={isOffline ? 'Offline mode active, tap to go online' : 'Online sync active, tap to simulate offline'}
+          accessibilityState={{ checked: isOffline }}
         >
           <View
             style={[
@@ -77,6 +82,8 @@ export const StatusHeader: React.FC<StatusHeaderProps> = ({
           onPress={() => navigation.navigate('Profile')}
           style={styles.profilePill}
           activeOpacity={0.8}
+          accessibilityRole="button"
+          accessibilityLabel="Open User Profile"
         >
           <Text style={styles.profileInitial}>
             {(userProfile?.fullName || userProfile?.email || 'U')

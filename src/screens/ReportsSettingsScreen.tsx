@@ -193,6 +193,8 @@ export const ReportsSettingsScreen: React.FC = () => {
               style={styles.pdfBtn}
               onPress={() => handleExport('PDF')}
               activeOpacity={0.85}
+              accessibilityRole="button"
+              accessibilityLabel="Export PDF statement"
             >
               <Ionicons name="download-outline" size={16} color={COLORS.navy} />
               <Text style={styles.pdfBtnText}>Export PDF Statement</Text>
@@ -201,6 +203,8 @@ export const ReportsSettingsScreen: React.FC = () => {
               style={styles.csvBtn}
               onPress={() => handleExport('CSV')}
               activeOpacity={0.85}
+              accessibilityRole="button"
+              accessibilityLabel="Share or download CSV statement"
             >
               <Ionicons name="share-outline" size={16} color={COLORS.textInverse} />
               <Text style={styles.csvBtnText}>Share CSV</Text>
@@ -223,6 +227,8 @@ export const ReportsSettingsScreen: React.FC = () => {
               <TouchableOpacity
                 style={styles.stepBtn}
                 onPress={() => setTeenDailyCap(Math.max(100, teenDailyCap - 100))}
+                accessibilityRole="button"
+                accessibilityLabel="Decrease teen daily cap by 100 rupees"
               >
                 <Text style={styles.stepBtnText}>-</Text>
               </TouchableOpacity>
@@ -230,6 +236,8 @@ export const ReportsSettingsScreen: React.FC = () => {
               <TouchableOpacity
                 style={styles.stepBtn}
                 onPress={() => setTeenDailyCap(teenDailyCap + 100)}
+                accessibilityRole="button"
+                accessibilityLabel="Increase teen daily cap by 100 rupees"
               >
                 <Text style={styles.stepBtnText}>+</Text>
               </TouchableOpacity>
@@ -251,6 +259,8 @@ export const ReportsSettingsScreen: React.FC = () => {
                 onPress={() =>
                   setSafetyBuffer(Math.max(2000, safetyBuffer - 2000))
                 }
+                accessibilityRole="button"
+                accessibilityLabel="Decrease safety buffer by 2000 rupees"
               >
                 <Text style={styles.stepBtnText}>-</Text>
               </TouchableOpacity>
@@ -258,6 +268,8 @@ export const ReportsSettingsScreen: React.FC = () => {
               <TouchableOpacity
                 style={styles.stepBtn}
                 onPress={() => setSafetyBuffer(safetyBuffer + 2000)}
+                accessibilityRole="button"
+                accessibilityLabel="Increase safety buffer by 2000 rupees"
               >
                 <Text style={styles.stepBtnText}>+</Text>
               </TouchableOpacity>
@@ -278,6 +290,7 @@ export const ReportsSettingsScreen: React.FC = () => {
               onValueChange={setDuplicateGuardEnabled}
               trackColor={{ false: COLORS.border, true: '#93C5FD' }}
               thumbColor={duplicateGuardEnabled ? COLORS.primary : '#F1F5F9'}
+              accessibilityLabel="Toggle 5-minute duplicate hash guard"
             />
           </View>
         </View>

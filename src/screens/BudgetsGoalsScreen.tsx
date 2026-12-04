@@ -98,6 +98,8 @@ export const BudgetsGoalsScreen: React.FC<Props> = ({ navigation }) => {
           style={styles.backBtn}
           onPress={() => navigation.goBack()}
           activeOpacity={0.75}
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
         >
           <Ionicons name="chevron-back" size={20} color={COLORS.textPrimary} />
           <Text style={styles.backText}>Back</Text>
@@ -165,6 +167,9 @@ export const BudgetsGoalsScreen: React.FC<Props> = ({ navigation }) => {
                   style={[styles.segBtn, active && styles.segBtnActive]}
                   onPress={() => setTab(item)}
                   activeOpacity={0.85}
+                  accessibilityRole="tab"
+                  accessibilityLabel={item === 'budgets' ? 'Budgets tab' : 'Savings Goals tab'}
+                  accessibilityState={{ selected: active }}
                 >
                   <Text style={[styles.segText, active && styles.segTextActive]}>
                     {item === 'budgets'

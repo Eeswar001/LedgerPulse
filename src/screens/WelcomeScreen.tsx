@@ -70,6 +70,8 @@ export const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
             style={styles.primaryButton}
             activeOpacity={0.88}
             onPress={() => navigation.navigate('Auth', { initialMode: 'signup' })}
+            accessibilityRole="button"
+            accessibilityLabel="Get Started and create account"
           >
             <Text style={styles.primaryButtonText}>Get Started</Text>
             <Ionicons name="arrow-forward" size={18} color={COLORS.navy} />
@@ -79,6 +81,8 @@ export const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
             style={styles.secondaryButton}
             activeOpacity={0.75}
             onPress={() => navigation.navigate('Auth', { initialMode: 'signin' })}
+            accessibilityRole="button"
+            accessibilityLabel="Already have an account? Sign In"
           >
             <Text style={styles.secondaryButtonText}>
               Already have an account? <Text style={styles.signInBold}>Sign In</Text>

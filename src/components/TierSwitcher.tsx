@@ -29,6 +29,9 @@ export const TierSwitcher: React.FC<TierSwitcherProps> = ({
             style={[styles.tab, isActive && styles.tabActive]}
             onPress={() => onSelectTier(tier.key)}
             activeOpacity={0.85}
+            accessibilityRole="tab"
+            accessibilityLabel={`${tier.label} ledger`}
+            accessibilityState={{ selected: isActive }}
           >
             <Ionicons
               name={tier.icon}

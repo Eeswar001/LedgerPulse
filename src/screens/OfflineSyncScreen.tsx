@@ -73,6 +73,7 @@ export const OfflineSyncScreen: React.FC = () => {
             onValueChange={setIsOffline}
             trackColor={{ false: '#A7F3D0', true: '#FCD34D' }}
             thumbColor={isOffline ? COLORS.amber : COLORS.emerald}
+            accessibilityLabel="Simulate offline mode"
           />
         </View>
 
@@ -137,6 +138,8 @@ export const OfflineSyncScreen: React.FC = () => {
           ]}
           onPress={handleSync}
           activeOpacity={0.88}
+          accessibilityRole="button"
+          accessibilityLabel={pendingCount > 0 ? `Sync ${pendingCount} pending outbox items now` : 'All records reconciled'}
         >
           <Ionicons name="sync" size={18} color={COLORS.textInverse} />
           <Text style={styles.syncBtnText}>

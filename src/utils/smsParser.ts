@@ -1,4 +1,4 @@
-import { PaymentMethod, TransactionType } from '../types/ledger';
+import type { PaymentMethod, TransactionType } from '../types/ledger';
 
 export interface ParsedSmsTransaction {
   amount: number;
@@ -26,7 +26,7 @@ export const parseIndianBankSms = (rawSms: string): ParsedSmsTransaction | null 
     !/\b(debited|paid|sent|spent|withdrawn)\b/i.test(lower);
 
   const merchantMatch = text.match(
-    /(?:to|at|from|towards|vpa)\s+([A-Za-z0-9 &._-]{2,40}?)(?=\s+(?:via|on|using|ref|upi|avl|bal|$|\.))?/i
+    /(?:to|at|from|towards|vpa)\s+([A-Za-z0-9 &._-]{2,40}?)(?=\s+(?:via|on|using|ref|upi|avl|bal|$|\.)|$)/i
   );
   const merchant = merchantMatch?.[1]?.trim().replace(/[.:-]+$/, '') || 'UPI Transfer';
 

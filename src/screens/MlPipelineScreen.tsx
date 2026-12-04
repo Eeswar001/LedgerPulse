@@ -99,6 +99,8 @@ export const MlPipelineScreen: React.FC<Props> = ({ navigation }) => {
           style={styles.backBtn}
           onPress={() => navigation.goBack()}
           activeOpacity={0.75}
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
         >
           <Ionicons name="chevron-back" size={20} color={COLORS.textPrimary} />
           <Text style={styles.backText}>Back</Text>
@@ -209,6 +211,8 @@ export const MlPipelineScreen: React.FC<Props> = ({ navigation }) => {
             onPress={() => void runPipeline()}
             disabled={loading}
             activeOpacity={0.88}
+            accessibilityRole="button"
+            accessibilityLabel="Run all 3 machine learning models live"
           >
             {loading ? (
               <ActivityIndicator color={COLORS.navy} />

@@ -38,6 +38,8 @@ export const ForecastScreen: React.FC<Props> = ({ navigation }) => {
           style={styles.backBtn}
           onPress={() => navigation.goBack()}
           activeOpacity={0.75}
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
         >
           <Ionicons name="chevron-back" size={20} color={COLORS.textPrimary} />
           <Text style={styles.backText}>Back</Text>
@@ -148,6 +150,7 @@ export const ForecastScreen: React.FC<Props> = ({ navigation }) => {
             onValueChange={setShowMitigated}
             trackColor={{ false: COLORS.border, true: '#6EE7B7' }}
             thumbColor={showMitigated ? COLORS.emerald : '#F1F5F9'}
+            accessibilityLabel="Simulate 5-day supplier deferral"
           />
         </View>
 

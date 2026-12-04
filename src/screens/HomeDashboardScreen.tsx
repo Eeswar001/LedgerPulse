@@ -97,6 +97,8 @@ export const HomeDashboardScreen: React.FC = () => {
               style={styles.actionBtnPrimary}
               activeOpacity={0.85}
               onPress={() => navigation.navigate('Log', { presetTier: 'personal' })}
+              accessibilityRole="button"
+              accessibilityLabel="Log new personal entry"
             >
               <Ionicons name="add-circle" size={16} color={COLORS.navy} />
               <Text style={styles.actionBtnPrimaryText}>+ Log Entry</Text>
@@ -106,6 +108,8 @@ export const HomeDashboardScreen: React.FC = () => {
               style={styles.actionBtnSecondary}
               activeOpacity={0.85}
               onPress={() => navigation.navigate('Log', { presetTier: activeTier })}
+              accessibilityRole="button"
+              accessibilityLabel="Scan UPI QR code"
             >
               <Ionicons name="qr-code-outline" size={15} color={COLORS.textInverse} />
               <Text style={styles.actionBtnSecondaryText}>Scan UPI</Text>
@@ -115,6 +119,8 @@ export const HomeDashboardScreen: React.FC = () => {
               style={styles.actionBtnSecondary}
               activeOpacity={0.85}
               onPress={() => navigation.navigate('Forecast')}
+              accessibilityRole="button"
+              accessibilityLabel="Open 30-day cash flow forecast"
             >
               <Ionicons name="trending-up" size={15} color={COLORS.textInverse} />
               <Text style={styles.actionBtnSecondaryText}>Forecast</Text>
@@ -131,6 +137,8 @@ export const HomeDashboardScreen: React.FC = () => {
               setActiveTier('family');
               navigation.navigate('FamilyGate');
             }}
+            accessibilityRole="button"
+            accessibilityLabel="Open Family Teen Spend Gate"
           >
             <View style={[styles.quickTierIcon, { backgroundColor: COLORS.violetLight }]}>
               <Ionicons name="people" size={18} color={COLORS.violet} />
@@ -150,6 +158,8 @@ export const HomeDashboardScreen: React.FC = () => {
               setActiveTier('msme');
               navigation.navigate('MsmeCashFlow');
             }}
+            accessibilityRole="button"
+            accessibilityLabel="Open MSME Khata cash flow"
           >
             <View style={[styles.quickTierIcon, { backgroundColor: '#CCFBF1' }]}>
               <Ionicons name="storefront" size={18} color={COLORS.msmeAccent} />
@@ -168,6 +178,8 @@ export const HomeDashboardScreen: React.FC = () => {
           style={styles.insightBanner}
           activeOpacity={0.85}
           onPress={() => navigation.navigate('BudgetsGoals')}
+          accessibilityRole="button"
+          accessibilityLabel="Open Budgets, Goals and Insights"
         >
           <View style={styles.insightIconBox}>
             <Ionicons name="pie-chart" size={18} color={COLORS.primary} />
