@@ -1,7 +1,9 @@
 import base64
 import json
 import os
+import platform
 import re
+import shutil
 import subprocess
 import tempfile
 from typing import Any, Dict, List, Optional
@@ -140,6 +142,18 @@ def _parse_receipt_lines(lines: List[str]) -> Dict[str, Any]:
     }
 
 
+def _run_tesseract_ocr(image_path: str) -> List[str]:
+    proc = subprocess.run(
+        ["tesseract", image_path, "stdout"],
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(proc.stderr.strip() or "Tesseract OCR failed")
+    return [line.strip() for line in proc.stdout.splitlines() if line.strip()]
+
+
 def extract_receipt_data(image_base64: str, mime_type: str = "image/jpeg") -> Dict[str, Any]:
     ollama_res = _try_ollama_vision(image_base64)
     if ollama_res and ollama_res.get("amount", 0) > 0:
@@ -153,8 +167,17 @@ def extract_receipt_data(image_base64: str, mime_type: str = "image/jpeg") -> Di
             tmp.write(raw_bytes)
             tmp_path = tmp.name
 
-        lines = _run_apple_vision_ocr(tmp_path)
-        return _parse_receipt_lines(lines)
+        if platform.system() == "Darwin":
+            lines = _run_apple_vision_ocr(tmp_path)
+            return _parse_receipt_lines(lines)
+
+        if shutil.which("tesseract"):
+            lines = _run_tesseract_ocr(tmp_path)
+            parsed = _parse_receipt_lines(lines)
+            parsed["engine"] = "Tesseract OCR (Free Cloud)"
+            return parsed
+
+        raise RuntimeError("No local OCR engine (Apple Vision or Tesseract) available")
     finally:
         if tmp_path and os.path.exists(tmp_path):
             os.remove(tmp_path)
