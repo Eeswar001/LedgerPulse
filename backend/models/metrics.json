@@ -1,0 +1,22 @@
+{
+  "dataset_path": "backend/data/ledger_training_dataset.csv",
+  "dataset_rows": 87,
+  "categories": [
+    "Accounts Payable",
+    "Counter Revenue",
+    "Daily Commute",
+    "Education & Supplies",
+    "General Spend",
+    "Groceries & Dining",
+    "Primary Income",
+    "Shop Operations",
+    "Stock Restock",
+    "Utilities & Bills"
+  ],
+  "categorizer_val_accuracy": 66.7,
+  "anomaly_baseline_samples": 67,
+  "anomaly_outlier_recall": 100.0,
+  "baseline_mean": 1464.7,
+  "baseline_std": 1380.0,
+  "trained_at": 1796375275
+}

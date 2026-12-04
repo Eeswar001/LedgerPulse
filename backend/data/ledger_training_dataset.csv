@@ -1,0 +1,88 @@
+merchant,category,tier,tx_type,amount,hour_of_day
+Swiggy Instamart groceries,Groceries & Dining,personal,expense,640,18
+Zomato dinner order,Groceries & Dining,personal,expense,420,21
+BigBasket vegetables milk,Groceries & Dining,personal,expense,890,10
+DMart supermarket ration,Groceries & Dining,personal,expense,1650,17
+Blinkit instant grocery,Groceries & Dining,personal,expense,380,19
+Zepto fresh fruits milk,Groceries & Dining,personal,expense,310,9
+Snacks and juice corner,Groceries & Dining,family,expense,180,14
+Udupi tiffin breakfast,Groceries & Dining,personal,expense,140,8
+Reliance Fresh groceries,Groceries & Dining,personal,expense,1120,18
+Chai point tea snacks,Groceries & Dining,personal,expense,95,16
+More supermarket provisions,Groceries & Dining,family,expense,1340,19
+Dominos pizza dinner,Groceries & Dining,family,expense,780,20
+Haldirams sweets snacks,Groceries & Dining,personal,expense,520,17
+A2B veg restaurant lunch,Groceries & Dining,personal,expense,360,13
+Saravana Bhavan meals,Groceries & Dining,personal,expense,290,13
+Chennai Metro rail ticket,Daily Commute,personal,expense,120,9
+Uber auto ride,Daily Commute,personal,expense,185,10
+Ola cab commute,Daily Commute,personal,expense,260,18
+Indian Oil petrol,Daily Commute,personal,expense,1050,8
+HPCL fuel diesel,Daily Commute,msme,expense,2200,9
+Bharat Petroleum petrol,Daily Commute,personal,expense,950,19
+Rapido bike taxi,Daily Commute,personal,expense,85,11
+Namma Metro smartcard,Daily Commute,personal,expense,200,8
+MTC bus pass recharge,Daily Commute,personal,expense,300,9
+Fastag toll highway,Daily Commute,personal,expense,410,15
+Shell petrol pump fuel,Daily Commute,personal,expense,1200,18
+IRCTC train ticket,Daily Commute,personal,expense,740,12
+Monthly salary credit,Primary Income,personal,income,35000,10
+Freelance payout NEFT,Primary Income,personal,income,12000,15
+Consulting retainer transfer,Primary Income,personal,income,18500,11
+Dividend credit bank,Primary Income,personal,income,2400,14
+Bonus payout salary,Primary Income,personal,income,15000,11
+Rental income credit,Primary Income,personal,income,11000,10
+Client project milestone,Primary Income,personal,income,9500,16
+School books stationery,Education & Supplies,family,expense,420,16
+Tuition fees academy,Education & Supplies,family,expense,2500,17
+College exam fee portal,Education & Supplies,family,expense,1200,11
+Byjus coaching subscription,Education & Supplies,family,expense,1800,18
+Sapna Book House notebooks,Education & Supplies,family,expense,640,15
+School uniform tailoring,Education & Supplies,family,expense,1100,14
+Art and craft supplies,Education & Supplies,family,expense,350,16
+Library membership renewal,Education & Supplies,family,expense,500,12
+Metro wholesale restock,Stock Restock,msme,expense,1850,10
+Wholesale rice bag restock,Stock Restock,msme,expense,5800,11
+Shiva Traders vendor bill,Stock Restock,msme,expense,3400,12
+Kirana inventory purchase,Stock Restock,msme,expense,2750,9
+Balaji FMCG distributor,Stock Restock,msme,expense,4100,10
+Lakshmi flour mill stock,Stock Restock,msme,expense,2900,11
+Amul dairy wholesale crate,Stock Restock,msme,expense,1950,7
+ITC wholesale biscuits stock,Stock Restock,msme,expense,3200,13
+Parle dealer inventory,Stock Restock,msme,expense,1600,14
+HUL soap detergent restock,Stock Restock,msme,expense,3800,11
+Sri Murugan oil tins,Stock Restock,msme,expense,4400,10
+Cold drink crate supplier,Stock Restock,msme,expense,2100,15
+Walk-in UPI counter sales,Counter Revenue,msme,income,4200,17
+Daily shop cash sale,Counter Revenue,msme,income,3150,20
+Evening kirana POS sales,Counter Revenue,msme,income,2890,21
+Morning milk bread sales,Counter Revenue,msme,income,1450,10
+Paytm QR counter collection,Counter Revenue,msme,income,3600,19
+PhonePe merchant settlement,Counter Revenue,msme,income,4800,21
+Weekend bulk customer sale,Counter Revenue,msme,income,5400,18
+B2B local hotel supply,Counter Revenue,msme,income,6200,12
+Supplier credit due payable,Accounts Payable,msme,expense,3400,16
+Wholesale credit settlement,Accounts Payable,msme,expense,4500,15
+Distributor 7-day credit AP,Accounts Payable,msme,expense,2900,17
+Vendor invoice credit due,Accounts Payable,msme,expense,3800,14
+Godown rent payable due,Accounts Payable,msme,expense,5500,11
+Packaging supplier credit,Accounts Payable,msme,expense,1750,15
+TNEB electricity utility bill,Utilities & Bills,personal,expense,1450,11
+JioFiber broadband recharge,Utilities & Bills,personal,expense,999,14
+Airtel postpaid mobile bill,Utilities & Bills,personal,expense,699,12
+BESCOM power bill UPI,Utilities & Bills,msme,expense,1820,10
+Indane LPG gas cylinder,Utilities & Bills,family,expense,910,13
+Metro water utility bill,Utilities & Bills,personal,expense,450,11
+ACT Fibernet wifi bill,Utilities & Bills,personal,expense,1180,15
+Vi prepaid mobile recharge,Utilities & Bills,personal,expense,299,19
+Tata Power electricity bill,Utilities & Bills,msme,expense,2150,12
+Shop maintenance cleaning,Shop Operations,msme,expense,650,9
+POS thermal paper rolls,Shop Operations,msme,expense,320,14
+Weighing scale calibration,Shop Operations,msme,expense,500,12
+Shop signage board repair,Shop Operations,msme,expense,900,16
+Carry bags packaging stock,Shop Operations,msme,expense,780,11
+Midnight UPI transfer unknown,General Spend,personal,expense,12500,2
+Late night gaming wallet topup,General Spend,family,expense,10500,1
+Unusual electronics bulk order,Shop Operations,msme,expense,15800,3
+Night wire transfer urgent,General Spend,personal,expense,14200,0
+High value unknown QR pay,General Spend,personal,expense,11800,23
